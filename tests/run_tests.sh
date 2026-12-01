@@ -37,7 +37,7 @@ status_of() {
 t() {
   local desc=$1 id=$2 want=$3 mutation=$4 R got
   R=$(mkroot)
-  (cd "$R" && eval "$mutation")
+  (cd "$R" && chmod -R u+w . && eval "$mutation")
   got=$(status_of "$R" "$id")
   if [ "$got" = "$want" ]; then ok; else bad "$desc: $id expected $want, got '$got'"; fi
 }
